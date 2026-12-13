@@ -1,14 +1,13 @@
 #include "Iter.hpp"
 #include <iostream>
 
-
-void ft_print(int a)
-{
-    std::cout << a << std::endl;
-}
-
 int main()
 {
-    int array[4] = {0, 1, 2, 30};
-    ::iter(&array, 4, ft_print);
+    std::string array[4] = {"Ola", " ", "Mundo", "!"};
+    ::iter(array, 4, ::print<std::string>);
+    std::cout << '\n';
+    char char_array[4] = {'A', 'b', 'C', 'd'};
+    ::iter(char_array, 4, ::invert_char<char>);
+    ::iter(char_array, 4, ::print<char>);
+    std::cout << std::endl;
 }
