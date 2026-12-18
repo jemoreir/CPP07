@@ -43,9 +43,15 @@ Array<T>::Array(const Array& other)
 {
     N = other.N;
     array = new T[N]();
-    for (unsigned int i = 0; i < N; i++)
+    try
     {
-        array[i] = other.array[i];
+        for (unsigned int i = 0; i < other.N; i++)
+            array[i] = other.array[i];
+    }
+    catch (...)
+    {
+        delete[] array;
+        throw;
     }
 }
 
@@ -53,4 +59,22 @@ template <typename T>
 Array<T>& Array<T>::operator=(const Array& other)
 {
     if (this != &other)
+    {
+        T* tmp;
+        tmp = new T[other.N]();
+        try
+        {
+            for (unsigned int i = 0; i < other.N; i++)
+                tmp[i] = other.array[i];
+        }
+        catch (...)
+        {
+            delete[] tmp;
+            throw;
+        }
+        delete[] array;
+        array = tmp;
+        N = other.N;
+    }
+    return (*this);
 }
