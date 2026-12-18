@@ -8,7 +8,19 @@ class Array
 {
 private:
     T* array;
-    std::size_t n;
+    unsigned int N;
+public:
+    Array();
+    Array(const Array& other);
+    Array(unsigned int n);
+    Array& operator=(const Array& other);
+    T& operator[](unsigned int n);
+    const T& operator[](unsigned int n) const;
+    ~Array();
+
+    unsigned int size() const;
 };
+
+#include "Array.tpp"
 
 #endif

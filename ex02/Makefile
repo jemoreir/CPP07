@@ -5,7 +5,7 @@ NAME = ex02
 CXX = c++
 CXXFLAGS = -Wall -Werror -Wextra -std=c++98
 
-SRCS = main.cpp 
+SRCS = main.cpp
 OBJ = $(SRCS:.cpp=.o)
 
 all: $(NAME)
